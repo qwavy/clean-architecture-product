@@ -12,6 +12,7 @@ import (
 	entity2_repository "github.com/rostislaved/go-clean-architecture/internal/app/adapters/secondary/repositories/entity2-repository"
 	entity3_repository "github.com/rostislaved/go-clean-architecture/internal/app/adapters/secondary/repositories/entity3-repository"
 	entity4_repository "github.com/rostislaved/go-clean-architecture/internal/app/adapters/secondary/repositories/entity4-repository"
+	product_repository "github.com/rostislaved/go-clean-architecture/internal/app/adapters/secondary/repositories/product-repository"
 )
 
 type Adapters struct {
@@ -31,6 +32,7 @@ type Secondary struct {
 	Entity2Config entity2_repository.Config
 	Entity3Config entity3_repository.Config
 	Entity4Config entity4_repository.Config
+	ProductConfig product_repository.Config
 
 	NatsAdapterPublisher  nats_adapter_publisher.Config
 	KafkaAdapterPublisher kafka_adapter_publisher.Config

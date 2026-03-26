@@ -14,6 +14,7 @@ import (
 	kafka_adapter_publisher "github.com/rostislaved/go-clean-architecture/internal/app/adapters/secondary/kafka-adapter-publisher"
 	nats_adapter_publisher "github.com/rostislaved/go-clean-architecture/internal/app/adapters/secondary/nats-adapter-publisher"
 	entity1_repository "github.com/rostislaved/go-clean-architecture/internal/app/adapters/secondary/repositories/entity1-repository"
+	product_repository "github.com/rostislaved/go-clean-architecture/internal/app/adapters/secondary/repositories/product-repository"
 	"github.com/rostislaved/go-clean-architecture/internal/app/application/usecases"
 	"github.com/rostislaved/go-clean-architecture/internal/app/config"
 	"github.com/rostislaved/go-clean-architecture/internal/pkg/postgres"
@@ -40,6 +41,7 @@ func New(l *slog.Logger) (App, error) {
 	}
 
 	entity1Repository := entity1_repository.New(l, cfg.Adapters.Secondary.Entity1Config, db)
+	productRepository := product_repository.New(l, cfg.Adapters.Secondary.ProductConfig, db)
 	entity5Gateway := entity5_gateway.New(l, cfg.Adapters.Secondary.Gateways.Entity5Gateway)
 	natsAdapterPublisher := nats_adapter_publisher.New(l, cfg.Adapters.Secondary.NatsAdapterPublisher)
 	kafkaAdapterPublisher := kafka_adapter_publisher.New(l, cfg.Adapters.Secondary.KafkaAdapterPublisher)
@@ -48,6 +50,7 @@ func New(l *slog.Logger) (App, error) {
 		l,
 		cfg.Application.UseCases,
 		entity1Repository,
+		productRepository,
 		entity5Gateway,
 		natsAdapterPublisher,
 		kafkaAdapterPublisher,
