@@ -12,15 +12,6 @@ func (r *Router) AppendRoutes(config Config, handlers *handlers.Handlers) {
 
 	apiV1Subrouter := r.router.PathPrefix(apiV1Prefix).Subrouter()
 
-	routes := []Route{
-		{
-			Name:    "method1",
-			Path:    "/method1",
-			Method:  http.MethodPost,
-			Handler: middlewarehelpers.And()(http.HandlerFunc(handlers.Get)),
-		},
-	}
-
 	productRoutes := []Route{
 		{
 			Name:    "createProduct",
@@ -54,6 +45,5 @@ func (r *Router) AppendRoutes(config Config, handlers *handlers.Handlers) {
 		},
 	}
 
-	r.appendRoutesToRouter(apiV1Subrouter, routes)
 	r.appendRoutesToRouter(apiV1Subrouter, productRoutes)
 }

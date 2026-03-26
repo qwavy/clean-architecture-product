@@ -2,9 +2,12 @@ package usecases
 
 import (
 	"context"
+	"errors"
 
 	"github.com/rostislaved/go-clean-architecture/internal/app/domain/product"
 )
+
+var ErrNotFound = errors.New("not found")
 
 func (uc *UseCases) CreateProduct(ctx context.Context, p product.Product) (product.Product, error) {
 	createdProduct, err := uc.productRepository.Create(ctx, p)
